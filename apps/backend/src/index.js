@@ -1,3 +1,4 @@
+import { registerResearchRoutes } from './routes/research.js';
 import { registerAIModelRoutes } from './routes/aiModels.js';
 // Must run before anything reads process.env.
 import './config/envCompat.js';
@@ -30,6 +31,7 @@ import { registerSyncRoutes } from './routes/sync.js';
 import { registerPresenceRoutes } from './routes/presence.js';
 import { registerUpdateRoutes } from './routes/update.js';
 import { getShareSettings, setSharePort, startSharing } from './services/shareService.js';
+import { registerAgenticRoutes } from './routes/agentic.js';
 import { requireAuthIfRemote, remoteRequestAllowed } from './utils/authUtils.js';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -89,11 +91,14 @@ registerFolderRoutes(fastify);
 registerShareRoutes(fastify);
 registerMailRoutes(fastify);
 registerInviteRoutes(fastify);
+try { await registerAgenticRoutes(fastify); }
+catch (error) { fastify.log.warn({ err: error }, 'Could not enable MAX Agentic integration'); }
 registerHistoryRoutes(fastify);
 registerSharedWithMeRoutes(fastify);
 registerSyncRoutes(fastify);
 registerPresenceRoutes(fastify);
 registerUpdateRoutes(fastify);
+await fastify.register(registerResearchRoutes, { prefix: '/api/research2' });
 
 // Serve frontend static files in tunnel/production mode
 const __filename = fileURLToPath(import.meta.url);

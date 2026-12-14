@@ -14,6 +14,7 @@ import {
 } from '../latex/inlineChat';
 import AIModels, { AIIndicator, useAIStatus } from './AIModels';
 import InlineChatSettings from './InlineChatSettings';
+import GitSyncInfo from './GitSyncInfo';
 import CompilerSetup from './CompilerSetup';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, Dispatch, MouseEvent, SetStateAction, RefObject, DragEvent } from 'react';
@@ -2479,7 +2480,7 @@ export default function EditorPage() {
         continue;
       }
       const outline = parseLatexStructure(content).headings.slice(0, 12);
-      const headings = outline.map((item) => `${'  '.repeat(item.level - 1)}- ${item.title}`);
+      const headings = outline.map((item) => `${'  '.repeat(Math.max(0, item.level - 1))}- ${item.title}`);
       summaries.push(t('File: {{file}}\n{{headings}}', { file: current, headings: headings.join('\n') }));
       const baseDir = getParentPath(current);
       const includes = extractIncludeTargets(content);
@@ -7165,6 +7166,7 @@ Be thorough. Read ALL .tex files before reporting. Group findings by category. I
             <div className="modal-body">
               {!isGuest && <AIModels status={aiStatus} onUpdate={setAIStatus} />}
               {!isGuest && <InlineChatSettings />}
+              {!isGuest && settingsOpen === 'general' && <GitSyncInfo />}
               {settingsOpen === 'general' && <>
               <div className="field nm-style-field">
                 <label>{t('Colour style')}</label>

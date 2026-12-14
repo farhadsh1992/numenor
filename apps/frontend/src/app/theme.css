@@ -1958,6 +1958,7 @@ button.nm-brand-btn:hover { background: var(--nm-hover); }
 }
 
 .outline-item,
+.outline-item.level-0,
 .outline-item.level-1,
 .outline-item.level-2,
 .outline-item.level-3 {
@@ -2588,6 +2589,12 @@ button.nm-presence-chip:hover { background: var(--nm-hover); }
     inset 0 -1px color-mix(in srgb, var(--nm-heading-accent) 65%, transparent);
 }
 
+/* \chapter: its own colour, a stronger tint and the thickest rule. */
+.cm-nm-heading-0, .cm-nm-heading-gutter-0 {
+  --nm-heading-accent: var(--nm-latex-note-o);
+  --nm-heading-tint: 24%;
+  --nm-heading-rule: 5px;
+}
 .cm-nm-heading-1, .cm-nm-heading-gutter-1 {
   --nm-heading-accent: var(--nm-gold-text);
   --nm-heading-tint: 18%;
@@ -2604,13 +2611,18 @@ button.nm-presence-chip:hover { background: var(--nm-hover); }
   --nm-heading-rule: 2px;
 }
 
-.cm-lineNumbers :is(.cm-nm-heading-gutter-1, .cm-nm-heading-gutter-2, .cm-nm-heading-gutter-3) {
+.cm-lineNumbers :is(.cm-nm-heading-gutter-0, .cm-nm-heading-gutter-1, .cm-nm-heading-gutter-2, .cm-nm-heading-gutter-3) {
   box-shadow: inset var(--nm-heading-rule) 0 var(--nm-heading-accent);
 }
 
 .cm-nm-heading-title-1, .cm-nm-heading-title-1 * {
   color: var(--nm-text);
   font-weight: 800;
+}
+.cm-nm-heading-title-0, .cm-nm-heading-title-0 * {
+  color: var(--nm-text);
+  font-weight: 850;
+  letter-spacing: .01em;
 }
 .cm-nm-heading-title-2, .cm-nm-heading-title-2 *,
 .cm-nm-heading-title-3, .cm-nm-heading-title-3 * {
@@ -3467,3 +3479,18 @@ html:root:is([data-style="green"], [data-style="blue"]) {
 .nm-inline-chat-triggers { border-collapse: collapse; font-size: 12px; }
 .nm-inline-chat-triggers td { padding: 3px 6px; vertical-align: top; }
 .nm-inline-chat-triggers td:first-child { white-space: nowrap; }
+
+/* Settings → Overleaf & GitHub sync (GitSyncInfo.tsx) — description only until the feature is built. */
+.nm-git-sync-info details { border-top: 1px solid var(--nm-line); padding-top: 7px; font-size: 12.5px; line-height: 1.5; }
+.nm-git-sync-info summary { cursor: pointer; font-weight: 650; }
+.nm-git-sync-info ul { margin: 6px 0; padding-left: 18px; display: grid; gap: 3px; }
+.nm-git-sync-info details p { margin: 6px 0 2px; }
+.nm-soon {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--nm-latex-note-o);
+  border: 1px solid currentColor;
+}
